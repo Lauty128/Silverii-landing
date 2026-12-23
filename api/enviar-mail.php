@@ -85,7 +85,6 @@ if (
         'tuconcesionario' => 'tuconcesionario.ar - Catálogo para agencias',
         'dedicado' => 'DealerPro - ERP Concesionarios',
         'catalogo' => 'tuconcesionario.ar - Catálogo para agencias',
-        'autoworth' => 'AutoWorth - Cotizador Digital',
         'consulta' => 'Consulta sobre el sistema',
         'contratar' => 'Contratar servicio',
         'especial' => 'Servicio especializado / Desarrollo a medida',

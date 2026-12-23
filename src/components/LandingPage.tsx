@@ -14,7 +14,6 @@ import {
   Menu,
   X,
   Wrench,
-  Smartphone,
   Share2,
   Play,
   ExternalLink,
@@ -43,7 +42,6 @@ const Navbar = () => {
             <a href="#ecosistema" className="text-sm font-medium text-slate-300 hover:text-primary transition-colors">Ecosistema</a>
             <a href="#concesionarios" className="text-sm font-medium text-slate-300 hover:text-primary transition-colors">Concesionarios</a>
             <a href="#demos" className="text-sm font-medium text-slate-300 hover:text-primary transition-colors">Demos ERP</a>
-            <a href="#autoworth" className="text-sm font-medium text-slate-300 hover:text-primary transition-colors">AutoWorth</a>
             <a
               href="/autofixer"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 hover:bg-amber-500 hover:text-slate-950 transition-all text-xs font-bold uppercase tracking-wider border border-amber-500/30 group"
@@ -76,10 +74,9 @@ const Navbar = () => {
             className="lg:hidden bg-[#111B32] border-b border-white/10 overflow-hidden"
           >
             <div className="px-4 pt-2 pb-6 space-y-2">
-              <a href="#ecosistema" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-200 hover:text-primary">El Ecosistema (4 Soluciones)</a>
+              <a href="#ecosistema" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-200 hover:text-primary">El Ecosistema (3 Soluciones)</a>
               <a href="#concesionarios" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-200 hover:text-primary">DealerPro & tuconcesionario.ar</a>
               <a href="#demos" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-200 hover:text-primary">Videos DealerPro ERP</a>
-              <a href="#autoworth" onClick={() => setIsOpen(false)} className="block px-3 py-2 text-base font-medium text-slate-200 hover:text-primary">AutoWorth (Precios Gratis)</a>
               <a
                 href="/autofixer"
                 onClick={() => setIsOpen(false)}
@@ -128,17 +125,6 @@ const Hero = () => {
       highlight: true
     },
     {
-      badge: '100% Gratis',
-      badgeColor: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
-      icon: Smartphone,
-      name: 'AutoWorth',
-      target: 'Cotizador para Celular y PC',
-      desc: 'La revista de precios de autos llevada a digital, para que la tengas en todos lados al comprar, vender o permutar.',
-      link: '#autoworth',
-      linkText: 'Conocer AutoWorth',
-      externalUrl: 'https://autoworth.com.ar/'
-    },
-    {
       badge: 'ERP para Talleres',
       badgeColor: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
       icon: Wrench,
@@ -172,7 +158,7 @@ const Hero = () => {
               Software y Gestión Integral para <span className="text-primary">Concesionarios, Agencias y Talleres</span>
             </h1>
             <p className="text-lg sm:text-xl text-slate-300 max-w-3xl mx-auto mb-8 leading-relaxed">
-              <strong>Silverii - Gestión Automotriz</strong> es el ecosistema tecnológico desarrollado para modernizar el negocio automotor en Argentina. Centralizá tu concesionario con <strong>DealerPro</strong>, publicá tu stock con <strong>tuconcesionario.ar</strong>, cotizá permutas al instante con <strong>AutoWorth</strong> y administrá órdenes de trabajo con <strong>AutoFixer</strong>.
+              <strong>Silverii - Gestión Automotriz</strong> es el ecosistema tecnológico desarrollado para modernizar el negocio automotor en Argentina. Centralizá tu concesionario con <strong>DealerPro</strong>, publicá tu stock con <strong>tuconcesionario.ar</strong> y administrá órdenes de trabajo con <strong>AutoFixer</strong>.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <a href="#concesionarios" className="btn-primary flex items-center justify-center gap-2">
@@ -185,7 +171,7 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        {/* Ecosystem Map: 4 Pillars at a glance */}
+        {/* Ecosystem Map: 3 Pillars at a glance */}
         <div className="mt-8">
           <div className="text-center mb-8">
             <p className="text-xs font-extrabold uppercase tracking-widest text-slate-400">
@@ -193,7 +179,7 @@ const Hero = () => {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto">
             {solutions.map((item, idx) => {
               const Icon = item.icon;
               return (
@@ -420,144 +406,6 @@ const DealershipSolutions = () => (
   </section>
 );
 
-const AutoWorth = () => (
-  <section id="autoworth" className="py-24 bg-gradient-to-br from-slate-950 via-[#111B32] to-slate-950 text-white overflow-hidden relative border-t border-white/5">
-    {/* Glowing background highlights */}
-    <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl -z-10" />
-    <div className="absolute bottom-0 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -z-10" />
-
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="grid lg:grid-cols-12 gap-16 items-center">
-        {/* Text column */}
-        <div className="lg:col-span-7 space-y-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="space-y-6"
-          >
-            <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-wider">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Solución 3 · 100% Gratis para Todo el Rubro Automotor
-            </div>
-
-            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
-              AutoWorth <br />
-              <span className="text-primary bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent">
-                Precios de Vehículos al Instante
-              </span>
-            </h2>
-
-            {/* Slogan box */}
-            <div className="p-5 rounded-2xl bg-white/[0.04] border-l-4 border-primary">
-              <p className="text-lg sm:text-xl font-bold text-white italic">
-                “Es la revista de autos pero llevada digitalmente, para que la tengas en todos lados.”
-              </p>
-            </div>
-
-            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
-              Una aplicación web pensada para celulares y computadoras donde podés consultar rápidamente los precios de vehículos del mercado para <strong>analizar una compra, venta o permuta</strong> antes de finalizar cualquier operación.
-            </p>
-
-            <div className="grid sm:grid-cols-2 gap-4 pt-2">
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Completamente Gratis</h4>
-                  <p className="text-sm text-slate-400">Solo creás tu cuenta en segundos y comenzás a usarla sin costo.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Decidí con Seguridad</h4>
-                  <p className="text-sm text-slate-400">Analizá tomas de usados, compras o ventas con valores de mercado en 2 clics.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">En Celular y Computadora</h4>
-                  <p className="text-sm text-slate-400">Llevala siempre en el bolsillo o consultala desde el escritorio de la agencia.</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <div className="w-6 h-6 rounded-lg bg-primary/20 flex items-center justify-center text-primary shrink-0 mt-0.5">
-                  <CheckCircle2 className="w-4 h-4" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-white">Adiós al Papel</h4>
-                  <p className="text-sm text-slate-400">Búsqueda inmediata por marca, modelo y año siempre actualizada.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
-              <a
-                href="https://autoworth.com.ar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary flex items-center justify-center gap-2 group text-center"
-              >
-                Crear Cuenta Gratis y Usar Ahora
-                <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-              </a>
-
-              <a
-                href="https://autoworth.com.ar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold py-3 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 text-center hover:border-primary/50"
-              >
-                Ingresar a autoworth.com.ar
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        {/* Mockup Column */}
-        <div className="lg:col-span-5 relative flex justify-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 30 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative w-full max-w-[320px] aspect-[9/18.5] rounded-[48px] bg-slate-950 p-3 shadow-[0_0_50px_rgba(220,172,12,0.25)] border-4 border-slate-800 ring-1 ring-white/10 overflow-hidden flex flex-col"
-          >
-            {/* Camera notch / Speaker */}
-            <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-4 bg-slate-950 rounded-b-2xl z-20 flex items-center justify-center">
-              <div className="w-8 h-1 bg-slate-800 rounded-full" />
-            </div>
-
-            {/* Home indicator bar at bottom */}
-            <div className="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-24 h-1.5 bg-slate-800 rounded-full z-20" />
-
-            {/* Screen Content */}
-            <div className="w-full h-full rounded-[38px] overflow-hidden bg-white relative">
-              <img
-                src="/img/autoworth-mockup.png"
-                alt="AutoWorth App - La revista de precios de autos llevada a digital en celular y computadora"
-                className="w-full h-full object-cover object-top"
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
-        </div>
-      </div>
-    </div>
-  </section>
-);
-
 const AutoFixerSection = () => (
   <section id="autofixer-home" className="py-24 bg-[#111B32] relative overflow-hidden border-t border-white/5">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -569,7 +417,7 @@ const AutoFixerSection = () => (
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-wider">
               <Wrench className="w-3.5 h-3.5" />
-              Solución 4 · Para Talleres Mecánicos, Detailing y Servicios
+              Solución 3 · Para Talleres Mecánicos, Detailing y Servicios
             </div>
 
             <div className="flex items-center gap-4">
@@ -732,29 +580,6 @@ const SolutionComparison = () => (
             <tr className="hover:bg-white/[0.03] transition-colors">
               <td className="py-5 px-6 font-extrabold text-white">
                 <div className="flex items-center gap-2.5">
-                  <Smartphone className="w-5 h-5 text-emerald-400 shrink-0" />
-                  AutoWorth
-                </div>
-              </td>
-              <td className="py-5 px-6 text-slate-300">Agencias, vendedores y compradores</td>
-              <td className="py-5 px-6 text-slate-300">
-                Consultar precios de mercado al instante para analizar compras, ventas o permutas ("la revista digital en tu bolsillo").
-              </td>
-              <td className="py-5 px-6">
-                <span className="inline-block bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 text-xs font-extrabold px-2.5 py-1 rounded-full">
-                  100% Gratis
-                </span>
-              </td>
-              <td className="py-5 px-6 text-right whitespace-nowrap">
-                <a href="https://autoworth.com.ar" target="_blank" rel="noopener noreferrer" className="text-primary font-bold hover:underline inline-flex items-center gap-1">
-                  Crear cuenta <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </td>
-            </tr>
-
-            <tr className="hover:bg-white/[0.03] transition-colors">
-              <td className="py-5 px-6 font-extrabold text-white">
-                <div className="flex items-center gap-2.5">
                   <Share2 className="w-5 h-5 text-primary shrink-0" />
                   tuconcesionario.ar
                 </div>
@@ -833,7 +658,7 @@ const SolutionComparison = () => (
         <div className="flex-1 text-center md:text-left">
           <h4 className="text-xl font-bold text-white mb-2">¿Necesitás una integración o desarrollo a medida?</h4>
           <p className="text-slate-300 text-sm sm:text-base">
-            Además de nuestras 4 plataformas listas para usar, en Silverii desarrollamos automatizaciones y módulos personalizados para resolver operativas particulares de tu concesionario o taller.
+            Además de nuestras 3 plataformas listas para usar, en Silverii desarrollamos automatizaciones y módulos personalizados para resolver operativas particulares de tu concesionario o taller.
           </p>
         </div>
         <a href="#contacto" className="btn-primary whitespace-nowrap">Consultar Servicio Especial</a>
@@ -848,7 +673,7 @@ const FAQSection = () => {
   const faqs = [
     {
       q: '¿Qué es Silverii y qué servicios de gestión automotriz ofrece?',
-      a: 'Silverii - Gestión Automotriz es una empresa de tecnología argentina especializada en el desarrollo de software para el rubro automotor. Ofrecemos una suite conectada compuesta por DealerPro (ERP integral para concesionarios de usados y 0km), tuconcesionario.ar (vidriera digital y catálogo para agencias), AutoWorth (cotizador y revista digital gratuita de precios) y AutoFixer (software de órdenes de trabajo para talleres mecánicos y estética vehicular).'
+      a: 'Silverii - Gestión Automotriz es una empresa de tecnología argentina especializada en el desarrollo de software para el rubro automotor. Ofrecemos una suite conectada compuesta por DealerPro (ERP integral para concesionarios de usados y 0km), tuconcesionario.ar (vidriera digital y catálogo para agencias) y AutoFixer (software de órdenes de trabajo para talleres mecánicos y estética vehicular).'
     },
     {
       q: '¿Cuál es la diferencia entre tuconcesionario.ar y DealerPro?',
@@ -857,10 +682,6 @@ const FAQSection = () => {
     {
       q: '¿Cómo ayuda AutoFixer a los talleres mecánicos y centros de detailing?',
       a: 'AutoFixer digitaliza todo el proceso del taller: permite hacer un checklist fotográfico de daños en la recepción del auto, gestionar órdenes de trabajo que avanzan por etapas (Recepción, Taller, Repuestos, Calidad y Listo para Retiro) y le entrega al cliente un link de seguimiento en vivo con código QR. De esta manera, el cliente sabe exactamente en qué estado está su vehículo desde su celular sin necesidad de llamar o mandar mensajes al taller.'
-    },
-    {
-      q: '¿AutoWorth tiene algún costo para agencias o usuarios particulares?',
-      a: 'No, AutoWorth es completamente gratuito. Funciona desde celulares y computadoras como una revista digital interactiva para consultar precios de mercado de autos usados y 0km en Argentina en segundos, lo cual facilita cotizar tomas y permutas con total seguridad antes de cerrar una operación.'
     },
     {
       q: '¿Los sistemas funcionan en la nube o requieren instalación local?',
@@ -954,10 +775,10 @@ const History = () => (
           <div className="space-y-6 text-slate-300 leading-relaxed">
             <p>
               <strong>Silverii - Gestión Automotriz</strong> nació con un objetivo ambicioso en un mercado saturado de procesos manuales, planillas dispersas y herramientas obsoletas.
-              Con el tiempo, entendimos que el rubro automotor requería mucho más que un solo programa: necesitaba una <strong>infraestructura tecnológica conectada</strong> capaz de acompañar desde al vendedor que busca cotizar una permuta en segundos, hasta la concesionaria o el taller que necesita controlar cada orden, caja y comisión.
+              Con el tiempo, entendimos que el rubro automotor requería mucho más que un solo programa: necesitaba una <strong>infraestructura tecnológica conectada</strong> capaz de acompañar desde la agencia que necesita publicar su stock online, hasta la concesionaria o el taller que necesita controlar cada orden, caja y comisión.
             </p>
             <p>
-              Así evolucionó nuestro ecosistema integrado por <strong>DealerPro</strong>, <strong>tuconcesionario.ar</strong>, <strong>AutoWorth</strong> y <strong>AutoFixer</strong>: cuatro soluciones diseñadas con la misma pasión por el orden, la transparencia y la simplicidad operativa.
+              Así evolucionó nuestro ecosistema integrado por <strong>DealerPro</strong>, <strong>tuconcesionario.ar</strong> y <strong>AutoFixer</strong>: tres soluciones diseñadas con la misma pasión por el orden, la transparencia y la simplicidad operativa.
             </p>
 
             <div className="pt-8 border-t border-white/10 flex items-center gap-4">
@@ -1144,7 +965,6 @@ const Contact = () => {
                   <option value="dealerpro">DealerPro (ERP Completo para Concesionarios)</option>
                   <option value="tuconcesionario">tuconcesionario.ar (Catálogo Web para Agencias · 30 días gratis)</option>
                   <option value="autofixer_consulta">AutoFixer (Sistema para Talleres Mecánicos / Detailing)</option>
-                  <option value="autoworth">AutoWorth (Cotizador Digital de Precios · 100% Gratis)</option>
                   <option value="especial">Desarrollo a Medida / Automatización</option>
                   <option value="general">Consulta General</option>
                 </select>
@@ -1201,8 +1021,6 @@ const Footer = () => (
           <span className="hidden md:inline text-white/15">|</span>
           <a href="https://tuconcesionario.ar/" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-primary transition-colors font-medium">tuconcesionario.ar</a>
           <span className="hidden md:inline text-white/15">|</span>
-          <a href="https://autoworth.com.ar" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-primary transition-colors font-medium">AutoWorth</a>
-          <span className="hidden md:inline text-white/15">|</span>
           <a href="/autofixer" className="text-amber-400 hover:text-amber-300 transition-colors font-semibold flex items-center gap-1">
             <Wrench className="w-3.5 h-3.5" /> AutoFixer (Talleres)
           </a>
@@ -1230,7 +1048,6 @@ export default function App() {
         <Hero />
         <DealershipSolutions />
         <VideoShowcase />
-        <AutoWorth />
         <AutoFixerSection />
         <SolutionComparison />
         <FAQSection />

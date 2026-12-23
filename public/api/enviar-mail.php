@@ -83,7 +83,6 @@ if (
     $aAsuntos = [
         'dedicado'            => 'AutoDealer Dedicado - ERP Concesionarios',
         'catalogo'            => 'Catálogo AutoDealer - 30 días gratis',
-        'autoworth'           => 'AutoWorth - Cotizador Digital',
         'consulta'            => 'Consulta sobre el sistema',
         'contratar'           => 'Contratar servicio',
         'especial'            => 'Servicio especializado / Desarrollo a medida',

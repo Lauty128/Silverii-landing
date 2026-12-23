@@ -19,13 +19,16 @@ import {
   AlertTriangle,
   Check,
   Menu,
-  X
+  X,
+  Maximize2
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { AutoFixerShowcase, AutoFixerLightbox } from './AutoFixerShowcase';
 
 export const AutoFixerPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<'ordenes' | 'inspeccion' | 'tracking' | 'cuentas' | 'caja'>('ordenes');
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   // Contact form state
   const [formData, setFormData] = useState({
@@ -114,7 +117,8 @@ export const AutoFixerPage = () => {
 
             <div className="hidden lg:flex items-center gap-7">
               <a href="#modulos" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Funcionalidades</a>
-              <a href="#mockup" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Simulador de Sistema</a>
+              <a href="#capturas" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Capturas</a>
+              <a href="#mockup" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Simulador</a>
               <a href="#rubros" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Especialidades</a>
               <a href="#beneficios" className="text-sm font-medium text-slate-300 hover:text-amber-400 transition-colors">Beneficios</a>
               
@@ -154,6 +158,9 @@ export const AutoFixerPage = () => {
             >
               <a href="#modulos" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-200 font-medium hover:text-amber-400">
                 Funcionalidades
+              </a>
+              <a href="#capturas" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-200 font-medium hover:text-amber-400">
+                Capturas Reales
               </a>
               <a href="#mockup" onClick={() => setIsMenuOpen(false)} className="block py-2 text-slate-200 font-medium hover:text-amber-400">
                 Simulador del Sistema
@@ -216,11 +223,68 @@ export const AutoFixerPage = () => {
                 Solicitar Demostración <ArrowRight className="w-5 h-5" />
               </a>
               <a
-                href="#mockup"
+                href="#capturas"
                 className="bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold py-4 px-8 rounded-xl transition-all flex items-center justify-center gap-2 hover:border-amber-500/40"
               >
-                Ver Sistema en Acción
+                Ver Capturas Reales
               </a>
+            </div>
+
+            {/* Hero Real Product Preview (Desktop + Floating Mobile Tracking) */}
+            <div className="mt-14 relative max-w-5xl mx-auto">
+              <div className="bg-[#111B32] rounded-2xl sm:rounded-3xl border border-white/15 shadow-2xl shadow-amber-500/10 overflow-hidden">
+                <div className="bg-slate-900/95 px-4 sm:px-5 py-3 border-b border-white/10 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                    <span className="ml-2 text-[11px] font-mono text-slate-400 hidden sm:inline">
+                      autofixer.silverii.com.ar/ordenes/OT-0001-00000104
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(0)}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-400 hover:text-slate-950 bg-amber-500/10 hover:bg-amber-400 border border-amber-500/30 px-2.5 py-1 rounded-lg transition-colors"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                    Ampliar
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  className="block w-full relative aspect-[16/10] bg-slate-950 overflow-hidden group cursor-zoom-in"
+                  aria-label="Ver captura completa de Orden de Trabajo en AutoFixer"
+                >
+                  <img
+                    src="/screenshots/autofixer/orden_detalle.png"
+                    alt="Detalle de Orden de Trabajo en AutoFixer con estados, vehículo, cliente y tareas"
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
+                  />
+                </button>
+              </div>
+
+              {/* Floating client live-tracking preview (Desktop) */}
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(2)}
+                className="hidden lg:block absolute -right-6 -bottom-8 w-72 bg-slate-900 rounded-2xl border-2 border-amber-500/60 shadow-2xl shadow-slate-950/90 overflow-hidden group cursor-zoom-in text-left hover:scale-[1.03] transition-transform"
+                aria-label="Ver captura completa del seguimiento en vivo para clientes"
+              >
+                <div className="px-3 py-2 bg-slate-950 border-b border-white/10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-400 uppercase tracking-wider">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    Vista Cliente · Tracking QR
+                  </span>
+                  <Maximize2 className="w-3 h-3 text-amber-400" />
+                </div>
+                <img
+                  src="/screenshots/autofixer/tracking_publico.png"
+                  alt="Seguimiento en vivo de orden de trabajo para el cliente"
+                  className="w-full h-56 object-cover object-top"
+                />
+              </button>
             </div>
 
             {/* Quick trust metrics */}
@@ -414,6 +478,9 @@ export const AutoFixerPage = () => {
           </div>
         </div>
       </section>
+
+      {/* GALERÍA DE CAPTURAS REALES DEL SISTEMA */}
+      <AutoFixerShowcase onOpenLightbox={setLightboxIndex} />
 
       {/* SIMULADOR INTERACTIVO DEL SISTEMA / MOCKUPS */}
       <section id="mockup" className="py-24 bg-slate-950 text-white relative overflow-hidden border-t border-white/5">
@@ -1328,12 +1395,20 @@ export const AutoFixerPage = () => {
 
             <div className="flex items-center gap-4 text-xs font-semibold">
               <a href="#modulos" className="text-slate-300 hover:text-white transition-colors">Módulos</a>
+              <a href="#capturas" className="text-slate-300 hover:text-white transition-colors">Capturas</a>
               <a href="#rubros" className="text-slate-300 hover:text-white transition-colors">Especialidades</a>
               <a href="#contacto" className="text-amber-400 hover:underline">Contacto</a>
             </div>
           </div>
         </div>
       </footer>
+
+      {/* LIGHTBOX PANTALLA COMPLETA */}
+      <AutoFixerLightbox
+        activeIndex={lightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+        onChangeIndex={setLightboxIndex}
+      />
     </div>
   );
 };
