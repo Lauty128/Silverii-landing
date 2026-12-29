@@ -1,0 +1,79 @@
+---
+import AutoFixerPage from '../components/AutoFixerPage.tsx';
+import '../index.css';
+
+const title = "AutoFixer by Silverii | Software de Gestión para Talleres Mecánicos y Detailing";
+const description = "Software para talleres mecánicos, lubricentros y estética automotriz: órdenes de trabajo por etapas, checklist fotográfico de ingreso, link de seguimiento en vivo con QR para clientes, cuentas corrientes y caja diaria.";
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://silverii.com.ar');
+const ogImage = "https://silverii.com.ar/img/autofixer/logo-h.png";
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/png" href="/img/autofixer/logo.png" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#111B32" />
+
+		<!-- Preconnect Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+		<!-- Primary Meta Tags -->
+		<title>{title}</title>
+		<meta name="title" content={title} />
+		<meta name="description" content={description} />
+		<meta name="keywords" content="sistema para taller mecanico, software para detailing, gestion de ordenes de trabajo, checklist ingreso de vehiculos, cuentas corrientes taller mecanico, seguimiento qr para clientes, control de caja taller, software chapa y pintura, sistema para lubricentros, AutoFixer, Silverii, Silverii Gestión Automotriz, software mecanico argentina" />
+		<meta name="author" content="Lautaro Silverii - Silverii Gestión Automotriz" />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:locale" content="es_AR" />
+		<meta property="og:site_name" content="AutoFixer by Silverii" />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={ogImage} />
+
+		<!-- Structured Data (JSON-LD) -->
+		<script type="application/ld+json" is:inline>
+			[
+				{
+					"@context": "https://schema.org",
+					"@type": "SoftwareApplication",
+					"name": "AutoFixer",
+					"operatingSystem": "Web",
+					"applicationCategory": "BusinessApplication",
+					"description": "Sistema de gestión integral para talleres mecánicos, lubricentros y centros de detailing automotriz: órdenes de trabajo con checklist fotográfico, seguimiento en vivo con QR para clientes, cuentas corrientes y caja.",
+					"provider": {
+						"@type": "Organization",
+						"name": "Silverii - Gestión Automotriz",
+						"url": "https://silverii.com.ar"
+					},
+					"offers": {
+						"@type": "Offer",
+						"name": "AutoFixer Taller",
+						"priceCurrency": "ARS",
+						"price": "0",
+						"availability": "https://schema.org/InStock",
+						"url": "https://silverii.com.ar/autofixer"
+					}
+				}
+			]
+		</script>
+	</head>
+	<body class="bg-[#111B32] text-white antialiased font-sans">
+		<AutoFixerPage client:load />
+	</body>
+</html>
